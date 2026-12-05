@@ -171,3 +171,7 @@ CodeMemory is best for:
 - AI-assisted development workflows that need context efficiency and traceability
 
 If you need memory focused specifically on repository evolution rather than broad personal knowledge capture, this project is built for that use case.
+
+## License
+
+[MIT](LICENSE)
