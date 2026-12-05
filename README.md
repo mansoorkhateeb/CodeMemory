@@ -1,4 +1,14 @@
-# CodeMemory
+<div align="center">
+
+# 🧠 CodeMemory
+
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-vector_store-FF6B6B?style=for-the-badge)](https://www.trychroma.com/)
+[![VS Code](https://img.shields.io/badge/VS_Code-extension-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](extensions/vscode)
+[![Chrome](https://img.shields.io/badge/Chrome-extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](extensions/chrome)
+
+</div>
 
 ![CodeMemory icon](extensions/vscode/media/icon.svg)
 
@@ -113,7 +123,7 @@ memory/             PRD, stress report, and docs assets
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export CODEMEMORY_API_TOKEN=your_token_here
+cp .env.example .env        # then fill in MongoDB, Tigris, LLM key and an API token
 uvicorn server:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -121,6 +131,7 @@ uvicorn server:app --reload --host 0.0.0.0 --port 8000
 
 ```bash
 cd frontend
+cp .env.example .env
 yarn install
 REACT_APP_BACKEND_URL=http://localhost:8000 yarn start
 ```
@@ -136,6 +147,7 @@ pytest
 
 ## Security and operational notes
 
+- Secrets live only in `.env` files, which are gitignored; each folder has a `.env.example` listing the settings.
 - Non-health backend routes require a bearer token (`CODEMEMORY_API_TOKEN`).
 - CORS supports the configured frontend origin plus Chrome extension origins.
 - Tree JSON writes are atomic, and failed indexing runs clean up partial vector collections.

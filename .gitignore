@@ -84,3 +84,9 @@ android-sdk/
 # Expo
 mobile/.expo/
 mobile/.metro-cache/
+
+# Secrets and local data (never commit)
+.env
+.env.*
+!.env.example
+backend/data/chroma/
